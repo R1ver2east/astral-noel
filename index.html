@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>ASTRAL NOËL · 极光星河圣诞树</title>
+  <title>Merry Christmas</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Great+Vibes&family=Noto+Serif+SC:wght@400;600&display=swap" rel="stylesheet" />
   <style>
 /* ============================================================================
- * ASTRAL NOËL — Cinematic Glassmorphic UI & Calligraphic Greeting Styles
+ * Cinematic Glassmorphic UI & Calligraphic Greeting Styles
  * ============================================================================ */
 
 :root {
@@ -727,17 +727,8 @@ body.hud-hidden .restore-hud-hint:hover {
 </head>
 <body>
   <!-- Full-Viewport WebGL2 HDR Scene Canvas -->
-  <canvas id="scene-canvas" aria-label="极光星河3D圣诞树"></canvas>
+  <canvas id="scene-canvas" aria-label="圣诞树"></canvas>
 
-  <!-- Subtle Top-Left Cinematic Telemetry -->
-  <header class="hud-top-left hud-layer">
-    <span id="hud-pulse-dot" class="hud-pulse-dot"></span>
-    <span>ASTRAL NOËL</span>
-    <span class="hud-sep">·</span>
-    <span id="hud-time">00 S</span>
-    <span class="hud-sep">·</span>
-    <span id="hud-theme-tag" class="hud-theme-tag">极光冰晶</span>
-  </header>
 
   <!-- Ethereal Click-to-Ignite Opening Ritual Overlay -->
   <div id="ignite-overlay" class="ignite-overlay" aria-label="点击点亮圣诞树">
@@ -746,7 +737,7 @@ body.hud-hidden .restore-hud-hint:hover {
       <span>点击点亮圣诞树</span>
       <span class="ignite-star-icon">✦</span>
     </button>
-    <p id="ignite-sub" class="ignite-sub">轻触屏幕 · 点亮极光星河与水晶八音盒</p>
+    <p id="ignite-sub" class="ignite-sub">轻触屏幕 · 点亮极光与水晶八音盒</p>
   </div>
 
   <!-- Centerpiece Calligraphic Greeting -->
@@ -755,200 +746,25 @@ body.hud-hidden .restore-hud-hint:hover {
     <p id="greeting-dedication" class="greeting-dedication"></p>
   </section>
 
-  <!-- Quiet Bottom-Left Shortcut Legend -->
-  <aside class="hud-bottom-left hud-layer">
-    <span><kbd>SPACE</kbd> 暂停</span>
-    <span>·</span>
-    <span><kbd>R</kbd> 重播</span>
-    <span>·</span>
-    <span><kbd>H</kbd> 纯净</span>
-    <span>·</span>
-    <span><kbd>M</kbd> 星爆</span>
-    <span>·</span>
-    <span>点击放烟花 · 拖拽旋转</span>
-  </aside>
-
-  <!-- Bottom-Right Frosted Glassmorphic Pill Controls -->
-  <nav class="hud-controls hud-layer" aria-label="场景控制栏">
-    <button id="btn-theme" class="pill-btn" title="切换配色主题 (T)">
-      <span id="theme-gem" class="theme-gem"></span>
-      <span>主题</span>
-    </button>
-
-    <button id="btn-firework" class="pill-btn" title="燃放盛典烟花 (F)">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
-        <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
-      </svg>
-      <span>烟花</span>
-    </button>
-
-    <button id="btn-scatter" class="pill-btn" title="星爆散开 / 引力聚合 (M)">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
-        <path d="M12 3l2.1 5.9L20 11l-5.9 2.1L12 19l-2.1-5.9L4 11l5.9-2.1L12 3z"/>
-      </svg>
-      <span>星爆</span>
-    </button>
-
-    <button id="btn-replay" class="pill-btn" title="重播完整极光开场 (R)">
+  <!-- Reserved Blessing-Note Entry -->
+  <nav class="hud-controls hud-layer" aria-label="祝福入口">
+    <button id="btn-note" class="pill-btn" title="祝福">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>
+        <rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M3 7.5l9 6 9-6"/>
       </svg>
-      <span>重播</span>
-    </button>
-
-    <button id="btn-pause" class="pill-btn" title="暂停 / 继续 (Space)">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
-        <rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/>
-      </svg>
-      <span class="btn-label">暂停</span>
-    </button>
-
-    <button id="btn-sound" class="pill-btn" title="开启水晶八音盒与氛围音乐 (V)">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
-      </svg>
-      <span>声音</span>
-    </button>
-
-    <button id="btn-customize" class="pill-btn" title="定制专属祝福与分享链接">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4 12.5-12.5z"/>
-      </svg>
-      <span>定制</span>
-    </button>
-
-    <button id="btn-export" class="pill-btn" title="导出高清 PNG 圣诞贺卡">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
-      </svg>
-      <span>导出</span>
-    </button>
-
-    <button id="btn-code" class="pill-btn" title="查看 WebGL2 渲染管线参数 (C)">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-        <polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>
-      </svg>
-      <span>源码</span>
+      <span>祝福</span>
     </button>
   </nav>
 
-  <!-- Subtle Restore Button when in Pure Cinema Mode -->
-  <div class="restore-hud-hint">
-    <button id="btn-restore-hud" class="pill-btn">显示控制栏 (H)</button>
-  </div>
-
-  <!-- Toast Feedback -->
-  <div id="toast" class="toast" role="status"></div>
-
-  <!-- Customize Personalization Modal -->
-  <div id="modal-customize" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="customize-title">
-    <div class="modal-card">
-      <div class="modal-header">
-        <h2 id="customize-title" class="modal-title">✦ 定制你的专属极光圣诞树</h2>
-        <button class="modal-close" data-close-modal aria-label="关闭">&times;</button>
-      </div>
-
-      <div class="field-grid">
-        <div class="field">
-          <label for="input-to">送给 (TA 的名字)</label>
-          <input id="input-to" type="text" maxlength="20" placeholder="例如：最特别的你" />
-        </div>
-        <div class="field">
-          <label for="input-from">来自 (你的署名)</label>
-          <input id="input-from" type="text" maxlength="20" placeholder="例如：星河来信" />
-        </div>
-      </div>
-
-      <div class="field-grid">
-        <div class="field">
-          <label for="input-year">夜空星阵年份 / 短字</label>
-          <input id="input-year" type="text" maxlength="6" placeholder="2026" />
-        </div>
-        <div class="field">
-          <label for="input-msg">主祝福花体字</label>
-          <input id="input-msg" type="text" maxlength="32" placeholder="Merry Christmas" />
-        </div>
-      </div>
-
-      <div class="field">
-        <label>极光氛围配色主题</label>
-        <div class="theme-picker">
-          <button type="button" class="theme-option selected" data-theme="aurora">
-            <span class="swatch swatch-aurora"></span>
-            <span>极光冰晶</span>
-          </button>
-          <button type="button" class="theme-option" data-theme="rose">
-            <span class="swatch swatch-rose"></span>
-            <span>玫瑰星河</span>
-          </button>
-          <button type="button" class="theme-option" data-theme="gold">
-            <span class="swatch swatch-gold"></span>
-            <span>皇家鎏金</span>
-          </button>
-          <button type="button" class="theme-option" data-theme="violet">
-            <span class="swatch swatch-violet"></span>
-            <span>极夜幻紫</span>
-          </button>
-        </div>
-      </div>
-
-      <div class="modal-actions">
-        <button id="btn-copy-share" type="button" class="btn-secondary">复制专属链接</button>
-        <button id="btn-apply-customize" type="button" class="btn-primary">立即生效</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Tech & Shader Telemetry Modal -->
-  <div id="modal-code" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="code-title">
-    <div class="modal-card">
-      <div class="modal-header">
-        <h2 id="code-title" class="modal-title">✦ 纯代码 WebGL2 渲染管线</h2>
-        <button class="modal-close" data-close-modal aria-label="关闭">&times;</button>
-      </div>
-
-      <div class="spec-grid">
-        <div class="spec-box">
-          <div class="spec-label">实时帧率</div>
-          <div id="spec-fps" class="spec-value">60 FPS</div>
-        </div>
-        <div class="spec-box">
-          <div class="spec-label">活跃 3D 粒子</div>
-          <div id="spec-particles" class="spec-value">52,000+</div>
-        </div>
-        <div class="spec-box">
-          <div class="spec-label">色彩渲染管线</div>
-          <div id="spec-hdr" class="spec-value">RGBA16F HDR</div>
-        </div>
-        <div class="spec-box">
-          <div class="spec-label">画布渲染分辨率</div>
-          <div id="spec-res" class="spec-value">—</div>
-        </div>
-      </div>
-
-      <ul class="tech-list">
-        <li>零外部 3D 库依赖：100% 原生 WebGL2 + 自定义 GLSL 300 es 着色器</li>
-        <li>11 种程序化晶体粒子形态：菱形切割水晶棱镜、垂坠吊灯冰棱、6 瓣霜雪星花、鎏金新月、微光星环、水晶爱心、分形冰晶雪花与五角星冠</li>
-        <li>16 层体积北极光帷幕 + 冰川峡湾镜面水波倒影（树/年份/爱心/烟花全实时倒影）</li>
-        <li>4 级多尺度 HDR 高斯泛光金字塔 + 电影宽银幕眩光 + ACES Filmic 色调映射</li>
-        <li>点击点亮开场仪式 + 点击树身触发金色星波共鸣 + 点击夜空放烟花 + 原生 Web Audio 水晶八音盒</li>
-      </ul>
-
-      <div class="modal-actions">
-        <button type="button" class="btn-primary" data-close-modal>继续欣赏</button>
-      </div>
-    </div>
-  </div>
-
 <script>
 /* ============================================================================
- * ASTRAL NOËL — Custom WebGL2 GLSL Shader Suite (Cinema Polish Edition)
+ * Custom WebGL2 GLSL Shader Suite (Cinema Polish Edition)
  * Deep Midnight Arctic Sky, Sculpted Multi-Curtain Aurora Borealis, Jagged
  * Alpine Fjord Peaks, Obsidian Mirror Glacier Lake, Multi-Type Optical Particles,
  * Real-Time Reflections, and Multi-Pass HDR Selective Bloom + ACES Tone Mapping
  * ============================================================================ */
 
-window.AstralShaders = (function () {
+window.XmasShaders = (function () {
   'use strict';
 
   const QUAD_VS = `#version 300 es
@@ -1676,12 +1492,12 @@ window.AstralShaders = (function () {
 
 
 /* ============================================================================
- * ASTRAL NOËL — Procedural Web Audio Crystal Music Box & Arctic Ambience
+ * Procedural Web Audio Crystal Music Box & Arctic Ambience
  * Zero external audio files: synthesized celesta/music-box tines, warm winter
  * string pad, algorithmic stereo reverb, and synced firework / sparkle chimes.
  * ============================================================================ */
 
-window.AstralAudio = (function () {
+window.XmasAudio = (function () {
   'use strict';
 
   const NOTE_FREQ = {
@@ -2049,10 +1865,10 @@ window.AstralAudio = (function () {
 
 
 /* ============================================================================
- * ASTRAL NOËL — WebGL2 3D Particle, Aurora, Reflection & HDR Bloom Engine
+ * WebGL2 3D Particle, Aurora, Reflection & HDR Bloom Engine
  * ============================================================================ */
 
-window.AstralEngine = (function () {
+window.XmasEngine = (function () {
   'use strict';
 
   // ---- Curated Haute-Joaillerie Color Themes (Cohesive Luxury Palettes — No Harsh RGB!) ----
@@ -2145,7 +1961,7 @@ window.AstralEngine = (function () {
     violet: {
       id: 'violet',
       name: '极夜幻紫',
-      subtitle: 'Astral Violet',
+      subtitle: 'Midnight Violet',
       skyTop: [0.0016, 0.0008, 0.0095],
       skyHorizon: [0.016, 0.010, 0.044],
       auroraA: [0.58, 0.22, 1.50],     // Electric Violet
@@ -2301,6 +2117,8 @@ window.AstralEngine = (function () {
       this.onTreeTouch = options.onTreeTouch || (() => {});
 
       this.yearText = options.yearText || '2026';
+      this.treeText = (options.treeText || '').trim().slice(0, 6) || '所愿皆成真';
+      this.skyText = (options.skyText || '').trim().slice(0, 6) || '圣诞快乐';
       this.themeId = options.themeId && THEMES[options.themeId] ? options.themeId : 'aurora';
       this.curTheme = this._cloneTheme(THEMES[this.themeId]);
       this.targetTheme = THEMES[this.themeId];
@@ -2352,6 +2170,7 @@ window.AstralEngine = (function () {
       this.shootingStars = [];
       this.cursorTrails = [];
       this.shockwaveSparks = [];
+      this.dynTexts = [];      // Interactive blessing star-text instances
       this.nextAutoFirework = 21.5;
       this.nextMeteorTime = 6.5;
 
@@ -2402,7 +2221,7 @@ window.AstralEngine = (function () {
         powerPreference: 'high-performance'
       });
       if (!gl) {
-        throw new Error('WebGL2 is required for ASTRAL NOËL.');
+        throw new Error('此页面需要支持 WebGL2 的浏览器');
       }
       this.gl = gl;
 
@@ -2416,7 +2235,7 @@ window.AstralEngine = (function () {
       this.fboInternalFormat = this.isHDR ? gl.RGBA16F : gl.RGBA8;
       this.fboType = this.isHDR ? gl.HALF_FLOAT : gl.UNSIGNED_BYTE;
 
-      const S = window.AstralShaders;
+      const S = window.XmasShaders;
       this.progSky = this._createProgram(S.QUAD_VS, S.SKY_LAKE_FS);
       this.progParticle = this._createProgram(S.PARTICLE_VS, S.PARTICLE_FS);
       this.progBright = this._createProgram(S.QUAD_VS, S.BRIGHT_PASS_FS);
@@ -2888,6 +2707,66 @@ window.AstralEngine = (function () {
       }
     }
 
+    // ---- Sample arbitrary short text into star-particle points (shared by blessing star-text) ----
+    _sampleTextPoints(text, targetWidth) {
+      const clean = (text || '').trim().slice(0, 6);
+      if (!clean) return [];
+      const off = document.createElement('canvas');
+      const fontSize = clean.length <= 2 ? 150 : (clean.length <= 4 ? 112 : (clean.length === 5 ? 96 : 84));
+      off.width = Math.ceil(clean.length * fontSize * 1.15) + 24;
+      off.height = Math.ceil(fontSize * 1.6);
+      const ctx = off.getContext('2d');
+      ctx.clearRect(0, 0, off.width, off.height);
+      ctx.fillStyle = '#ffffff';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.font = '600 ' + fontSize + 'px "Noto Serif SC", "Songti SC", "STSong", serif';
+      ctx.fillText(clean, off.width / 2, off.height / 2 + 2);
+      const img = ctx.getImageData(0, 0, off.width, off.height).data;
+      const rng = createRNG(731 + clean.length * 977);
+      const scale = targetWidth / off.width;
+      const pts = [];
+      const step = 3;
+      for (let py = 0; py < off.height; py += step) {
+        for (let px = 0; px < off.width; px += step) {
+          const a = img[(py * off.width + px) * 4 + 3];
+          if (a > 115) {
+            const lx = (px - off.width / 2) * scale;
+            const ly = (off.height / 2 - py) * scale;
+            const isEdgeSpark = rng() < 0.075;
+            pts.push({
+              lx: lx, ly: ly,
+              size: isEdgeSpark ? (0.105 + rng() * 0.05) : (0.055 + rng() * 0.026),
+              type: isEdgeSpark ? 2.0 : 0.0,
+              phase: rng() * Math.PI * 2,
+              twinkle: 2.2 + rng() * 3.8,
+              burstAngle: Math.atan2(ly, lx) + (rng() - 0.5) * 0.5,
+              burstDist: Math.hypot(lx, ly)
+            });
+          }
+        }
+      }
+      return pts;
+    }
+
+    // ---- Spawn a transient blessing star-text that forms, holds, then disperses ----
+    spawnDynText(text, cx, cy, cz) {
+      const pts = this._sampleTextPoints(text, 4.1);
+      if (!pts.length) return;
+      if (this.dynTexts.length >= 2) this.dynTexts.shift();
+      const particles = pts.map((p) => ({
+        x: cx + p.lx, y: cy + p.ly, z: cz + p.lx * 0.22,
+        cx: cx, cy: cy, cz: cz,
+        burstAngle: p.burstAngle,
+        burstDist: p.burstDist,
+        size: p.size,
+        type: p.type,
+        phase: p.phase,
+        twinkle: p.twinkle
+      }));
+      this.dynTexts.push({ age: 0, particles: particles });
+    }
+
     // ---- Build Sculpted 3D Multi-Shell Beating Heart Nebula ----
     _buildHeartNebula() {
       const rng = createRNG(5201314);
@@ -3199,6 +3078,7 @@ window.AstralEngine = (function () {
       this.fireworkSparks.length = 0;
       this.shockwaveSparks.length = 0;
       this.ignitionWaves.length = 0;
+      this.dynTexts.length = 0;
       this.treeRippleAge = 99;
       this.nextAutoFirework = 18.5;
       this.camTargetYaw = 0;
@@ -3328,7 +3208,9 @@ window.AstralEngine = (function () {
             const ty = this.camPos[1] + ray[1] * tTree;
             const coneMaxX = Math.max(0.55, 2.75 * (1.0 - clamp((ty - 0.25) / 7.1, 0, 1)));
             if (ty >= 0.2 && ty <= 7.65 && Math.abs(tx) <= coneMaxX) {
-              this.triggerTreeRipple();
+              this.toggleScatter();
+              this.spawnDynText(this.treeText, 0, 8.35, -1.1);
+              this.onTreeTouch();
               this.isDragging = false;
               return;
             }
@@ -3341,6 +3223,7 @@ window.AstralEngine = (function () {
             const wy = clamp(this.camPos[1] + ray[1] * tPlane, 2.2, 9.2);
             const wz = clamp(this.camPos[2] + ray[2] * tPlane, -8.0, 2.0);
             this.launchFirework(wx, wy, wz);
+            this.spawnDynText(this.skyText, wx, Math.min(wy + 1.15, 8.6), wz);
           }
         }
         this.isDragging = false;
@@ -3420,6 +3303,10 @@ window.AstralEngine = (function () {
       if (!this.paused) {
         this.time += dt;
         this.treeRippleAge += dt;
+        for (let i = this.dynTexts.length - 1; i >= 0; i--) {
+          this.dynTexts[i].age += dt;
+          if (this.dynTexts[i].age > 5.4) this.dynTexts.splice(i, 1);
+        }
         if (this.ignited) {
           this.seqTime += dt;
           this._runChoreography(dt);
@@ -4006,6 +3893,26 @@ window.AstralEngine = (function () {
         }
       }
 
+      // ---- 6B. Interactive Blessing Star-Text (fly-in, hold, disperse + mirrored lake reflection!) ----
+      for (let d = 0; d < this.dynTexts.length; d++) {
+        const dtx = this.dynTexts[d];
+        const age = dtx.age;
+        const formT = Math.min(age / 0.8, 1.0);
+        const easeIn = 1.0 - Math.pow(1.0 - formT, 3.0);
+        const outT = Math.max(0.0, age - 4.2) / 1.2;
+        const fadeOut = 1.0 - smoothstep(0.0, 1.0, outT);
+        const yc = th.yearColor;
+        for (let i = 0; i < dtx.particles.length; i++) {
+          const dp = dtx.particles[i];
+          const px = lerp(dp.cx + Math.cos(dp.burstAngle) * 0.55, dp.x, easeIn) + Math.cos(dp.burstAngle) * outT * dp.burstDist * 0.55;
+          const py = lerp(dp.cy + Math.sin(dp.burstAngle) * 0.55, dp.y, easeIn) + Math.sin(dp.burstAngle) * outT * dp.burstDist * 0.55 + Math.sin(t * 1.3 + dp.phase) * 0.02;
+          const pz = lerp(dp.cz, dp.z, easeIn);
+          const tw = 0.72 + 0.28 * Math.sin(t * dp.twinkle + dp.phase);
+          const alpha = formT * fadeOut * 0.92;
+          push(px, py, pz, yc[0] * tw, yc[1] * tw, yc[2] * tw, alpha, dp.size * (0.7 + 0.3 * easeIn), dp.type, dp.phase);
+        }
+      }
+
       // ---- 7. 3D Sculpted Beating Heart Nebula (Upper-Right Sky + Mirrored Lake Reflection!) ----
       if (heartReveal > 0.002) {
         const easeH = 1.0 - Math.pow(1.0 - heartReveal, 3.0);
@@ -4277,101 +4184,40 @@ window.AstralEngine = (function () {
 
 
 /* ============================================================================
- * ASTRAL NOËL — UI Controller, Hash Personalization, Hotkeys & Postcard Export
+ * UI Controller, Hash Personalization & Hotkeys
  * ============================================================================ */
+
 
 (function () {
   'use strict';
-
-  const THEME_GEMS = {
-    aurora: 'linear-gradient(135deg, #22ffb0, #2cd4ff, #a34bff)',
-    rose:   'linear-gradient(135deg, #ff6fa8, #f7b3d1, #ffd085)',
-    gold:   'linear-gradient(135deg, #ffe28a, #f2a93b, #3a7cff)',
-    violet: 'linear-gradient(135deg, #7d4bff, #3ce6ff, #ff4fd8)'
-  };
 
   function parseHashParams() {
     const raw = (window.location.hash || '').replace(/^#/, '');
     const params = new URLSearchParams(raw);
     return {
       to: params.get('to') || '最特别的你',
-      from: params.get('from') || '星河来信',
+      from: params.get('from') || '',
       year: params.get('year') || '2026',
       msg: params.get('msg') || 'Merry Christmas',
+      msg1: (params.get('msg1') || '').trim(),
+      msg2: (params.get('msg2') || '').trim(),
       theme: params.get('theme') || 'aurora',
       jump: params.get('jump') || ''
     };
   }
 
-  function writeHashParams(cfg) {
-    const p = new URLSearchParams();
-    if (cfg.to) p.set('to', cfg.to);
-    if (cfg.from) p.set('from', cfg.from);
-    if (cfg.year && cfg.year !== '2026') p.set('year', cfg.year);
-    if (cfg.msg && cfg.msg !== 'Merry Christmas') p.set('msg', cfg.msg);
-    if (cfg.theme && cfg.theme !== 'aurora') p.set('theme', cfg.theme);
-    const hashStr = '#' + p.toString();
-    try {
-      window.history.replaceState(null, '', hashStr);
-    } catch (_) {
-      window.location.hash = hashStr;
-    }
-    return window.location.href;
-  }
-
   function bootApp() {
     const canvas = document.getElementById('scene-canvas');
-    const elTime = document.getElementById('hud-time');
-    const elPulseDot = document.getElementById('hud-pulse-dot');
-    const elThemeTag = document.getElementById('hud-theme-tag');
     const elGreetingStage = document.getElementById('greeting-stage');
     const elGreetingTitle = document.getElementById('greeting-title');
     const elGreetingDed = document.getElementById('greeting-dedication');
     const elIgniteOverlay = document.getElementById('ignite-overlay');
     const btnIgnite = document.getElementById('btn-ignite');
     const elIgniteSub = document.getElementById('ignite-sub');
-    const elToast = document.getElementById('toast');
-
-    // Control buttons
-    const btnTheme = document.getElementById('btn-theme');
-    const elThemeGem = document.getElementById('theme-gem');
-    const btnFirework = document.getElementById('btn-firework');
-    const btnScatter = document.getElementById('btn-scatter');
-    const btnReplay = document.getElementById('btn-replay');
-    const btnPause = document.getElementById('btn-pause');
-    const btnSound = document.getElementById('btn-sound');
-    const btnCustomize = document.getElementById('btn-customize');
-    const btnExport = document.getElementById('btn-export');
-    const btnCode = document.getElementById('btn-code');
-    const btnRestoreHud = document.getElementById('btn-restore-hud');
-
-    // Customize modal
-    const modalCustomize = document.getElementById('modal-customize');
-    const inputTo = document.getElementById('input-to');
-    const inputFrom = document.getElementById('input-from');
-    const inputYear = document.getElementById('input-year');
-    const inputMsg = document.getElementById('input-msg');
-    const themeOptions = Array.from(document.querySelectorAll('.theme-option'));
-    const btnApplyCustomize = document.getElementById('btn-apply-customize');
-    const btnCopyShare = document.getElementById('btn-copy-share');
-
-    // Tech / Code modal
-    const modalCode = document.getElementById('modal-code');
-    const specFps = document.getElementById('spec-fps');
-    const specParticles = document.getElementById('spec-particles');
-    const specHdr = document.getElementById('spec-hdr');
-    const specRes = document.getElementById('spec-res');
+    const btnNote = document.getElementById('btn-note');
 
     const cfg = parseHashParams();
-    let toastTimer = null;
     let userMutedAudio = false;
-
-    function showToast(msg) {
-      elToast.textContent = msg;
-      elToast.classList.add('show');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => elToast.classList.remove('show'), 2500);
-    }
 
     function updateGreetingDOM() {
       elGreetingTitle.textContent = cfg.msg || 'Merry Christmas';
@@ -4389,8 +4235,8 @@ window.AstralEngine = (function () {
 
       if (elIgniteSub) {
         elIgniteSub.textContent = to
-          ? `送给 ${to} · 轻触屏幕点亮极光星河与水晶八音盒`
-          : '轻触屏幕 · 点亮极光星河与水晶八音盒';
+          ? `送给 ${to} · 轻触屏幕点亮极光与水晶八音盒`
+          : '轻触屏幕 · 点亮极光与水晶八音盒';
       }
     }
 
@@ -4403,41 +4249,30 @@ window.AstralEngine = (function () {
     // ---- Instantiate WebGL2 Engine ----
     let engine;
     try {
-      engine = new window.AstralEngine.Engine(canvas, {
+      engine = new window.XmasEngine.Engine(canvas, {
         yearText: cfg.year,
         themeId: cfg.theme,
-        onSeqUpdate: (seqSec, fps, count, isLit) => {
-          const secs = Math.floor(seqSec);
-          elTime.textContent = isLit ? `${String(secs).padStart(2, '0')} S` : 'READY';
-          if (modalCode.classList.contains('open')) {
-            specFps.textContent = `${fps} FPS`;
-            specParticles.textContent = count.toLocaleString();
-            specHdr.textContent = engine.isHDR ? 'RGBA16F HDR' : 'RGBA8 Linear';
-            specRes.textContent = `${engine.width} × ${engine.height}`;
-          }
-        },
+        treeText: cfg.msg1,
+        skyText: cfg.msg2,
         onIgniteState: (isLit) => {
           elIgniteOverlay.classList.toggle('ignited', !!isLit);
-          if (isLit) {
-            if (!userMutedAudio && cfg.jump !== 'climax') {
-              const on = window.AstralAudio.setEnabled(true);
-              btnSound.classList.toggle('active', on);
-              window.AstralAudio.restartSong();
-              window.AstralAudio.playIgniteSweep();
-            }
+          if (isLit && !userMutedAudio && cfg.jump !== 'climax') {
+            window.XmasAudio.setEnabled(true);
+            window.XmasAudio.restartSong();
+            window.XmasAudio.playIgniteSweep();
           }
         },
         onTreeTouch: () => {
-          window.AstralAudio.playSparkleChime();
+          window.XmasAudio.playSparkleChime();
         },
         onGreetingReveal: (show) => {
           elGreetingStage.classList.toggle('visible', !!show);
         },
         onCrownIgnite: () => {
-          window.AstralAudio.playSparkleChime();
+          window.XmasAudio.playSparkleChime();
         },
         onFireworkBoom: (pan) => {
-          window.AstralAudio.playFireworkBurst(pan);
+          window.XmasAudio.playFireworkBurst(pan);
         }
       });
     } catch (err) {
@@ -4447,9 +4282,7 @@ window.AstralEngine = (function () {
       return;
     }
 
-    // Sync initial UI state
     updateGreetingDOM();
-    syncThemeUI(engine.themeId);
     if (cfg.jump === 'climax') {
       engine.jumpToClimax();
     }
@@ -4461,56 +4294,19 @@ window.AstralEngine = (function () {
       engine.ignite();
     });
 
-    function syncThemeUI(id) {
-      cfg.theme = id;
-      const meta = window.AstralEngine.THEMES[id];
-      elThemeTag.textContent = meta ? meta.name : '极光冰晶';
-      elThemeGem.style.background = THEME_GEMS[id] || THEME_GEMS.aurora;
-      themeOptions.forEach(opt => {
-        opt.classList.toggle('selected', opt.dataset.theme === id);
+    // Reserved blessing-note interface entry (placeholder for a future jump screen)
+    if (btnNote) {
+      btnNote.addEventListener('click', (e) => {
+        e.stopPropagation();
       });
     }
 
-    // ---- Button Handlers ----
-    btnTheme.addEventListener('click', () => {
-      const next = engine.cycleTheme();
-      syncThemeUI(next);
-      writeHashParams(cfg);
-      showToast(`已切换主题：${engine.getThemeMeta().name}`);
-    });
-
-    btnFirework.addEventListener('click', () => {
+    function igniteIfNeeded() {
       if (!engine.ignited) {
         cfg.jump = '';
         engine.ignite();
       }
-      engine.launchGrandSalvo();
-      showToast('✦ 星河盛典烟花已升空');
-    });
-
-    btnScatter.addEventListener('click', () => {
-      cfg.jump = '';
-      const on = engine.toggleScatter();
-      btnScatter.classList.toggle('active-gold', on);
-      window.AstralAudio.playSparkleChime();
-      showToast(on ? '✦ 星爆漫游模式：再次点击聚合圣诞树' : '✦ 星辰引力聚合中...');
-    });
-
-    btnReplay.addEventListener('click', () => {
-      cfg.jump = '';
-      if (!engine.ignited) {
-        engine.ignite();
-        return;
-      }
-      engine.replay(true);
-      btnPause.classList.remove('active');
-      btnPause.querySelector('.btn-label').textContent = '暂停';
-      btnScatter.classList.remove('active-gold');
-      elPulseDot.classList.remove('paused');
-      window.AstralAudio.setEnabled(false);
-      btnSound.classList.remove('active');
-      showToast('✦ 已重置至待点亮状态 · 点击屏幕重新点亮');
-    });
+    }
 
     function handlePauseToggle() {
       if (!engine.ignited) {
@@ -4518,159 +4314,24 @@ window.AstralEngine = (function () {
         engine.ignite();
         return;
       }
-      const paused = engine.togglePause();
-      btnPause.classList.toggle('active', paused);
-      btnPause.querySelector('.btn-label').textContent = paused ? '继续' : '暂停';
-      elPulseDot.classList.toggle('paused', paused);
+      engine.togglePause();
     }
-    btnPause.addEventListener('click', handlePauseToggle);
 
     function handleSoundToggle() {
-      const on = window.AstralAudio.toggle();
+      const on = window.XmasAudio.toggle();
       userMutedAudio = !on;
-      btnSound.classList.toggle('active', on);
-      showToast(on ? '♪ 水晶八音盒与极光和弦已开启' : '♪ 音乐已静音');
-    }
-    btnSound.addEventListener('click', handleSoundToggle);
-
-    // Customize Modal
-    function openCustomize() {
-      inputTo.value = cfg.to;
-      inputFrom.value = cfg.from;
-      inputYear.value = cfg.year;
-      inputMsg.value = cfg.msg;
-      syncThemeUI(engine.themeId);
-      modalCustomize.classList.add('open');
-    }
-    btnCustomize.addEventListener('click', openCustomize);
-
-    themeOptions.forEach(opt => {
-      opt.addEventListener('click', () => {
-        const id = opt.dataset.theme;
-        engine.setTheme(id);
-        syncThemeUI(id);
-      });
-    });
-
-    function applyCustomizeValues() {
-      cfg.to = inputTo.value.trim();
-      cfg.from = inputFrom.value.trim();
-      cfg.year = (inputYear.value.trim() || '2026').slice(0, 6);
-      cfg.msg = inputMsg.value.trim() || 'Merry Christmas';
-      updateGreetingDOM();
-      engine.setYearText(cfg.year);
-      return writeHashParams(cfg);
     }
 
-    btnApplyCustomize.addEventListener('click', () => {
-      applyCustomizeValues();
-      modalCustomize.classList.remove('open');
-      showToast('✦ 专属圣诞祝福已更新');
-    });
-
-    btnCopyShare.addEventListener('click', async () => {
-      const url = applyCustomizeValues();
-      try {
-        await navigator.clipboard.writeText(url);
-        showToast('✓ 已复制专属祝福链接，快发给 TA 吧！');
-      } catch (_) {
-        const ta = document.createElement('textarea');
-        ta.value = url;
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand('copy');
-        ta.remove();
-        showToast('✓ 已复制专属祝福链接');
-      }
-    });
-
-    // Code / Telemetry Modal
-    btnCode.addEventListener('click', () => {
-      modalCode.classList.add('open');
-    });
-
-    // Close modals on backdrop click or X button
-    document.querySelectorAll('[data-close-modal]').forEach(el => {
-      el.addEventListener('click', () => {
-        modalCustomize.classList.remove('open');
-        modalCode.classList.remove('open');
-      });
-    });
-    [modalCustomize, modalCode].forEach(backdrop => {
-      backdrop.addEventListener('click', (e) => {
-        if (e.target === backdrop) backdrop.classList.remove('open');
-      });
-    });
-
-    // Pure Cinema Mode (H)
-    function toggleHud() {
-      const hidden = document.body.classList.toggle('hud-hidden');
-      if (hidden) showToast('纯净影院模式 · 按 H 恢复控制栏');
+    function handleScatterToggle() {
+      igniteIfNeeded();
+      engine.toggleScatter();
+      window.XmasAudio.playSparkleChime();
     }
-    btnRestoreHud.addEventListener('click', toggleHud);
 
-    // High-DPI Holiday Postcard PNG Export
-    btnExport.addEventListener('click', () => {
-      const out = document.createElement('canvas');
-      out.width = canvas.width;
-      out.height = canvas.height;
-      const ctx = out.getContext('2d');
-
-      // 1. Copy crisp WebGL2 HDR frame
-      ctx.drawImage(canvas, 0, 0);
-
-      // 2. Render luminous calligraphic greeting directly onto postcard
-      const w = out.width;
-      const h = out.height;
-      const scale = Math.min(w / 1440, h / 900);
-      ctx.save();
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-
-      const titleSize = Math.round(clampVal(78 * scale, 42, 118));
-      ctx.font = `400 ${titleSize}px "Great Vibes", "Segoe Script", "Snell Roundhand", cursive`;
-      const grad = ctx.createLinearGradient(0, h - 175 * scale, 0, h - 85 * scale);
-      grad.addColorStop(0, '#ffffff');
-      grad.addColorStop(0.5, '#eef6ff');
-      grad.addColorStop(0.85, '#ffe5b4');
-      grad.addColorStop(1, '#d8ebff');
-
-      ctx.shadowColor = 'rgba(145, 210, 255, 0.78)';
-      ctx.shadowBlur = 24 * scale;
-      ctx.fillStyle = grad;
-      ctx.fillText(cfg.msg || 'Merry Christmas', w * 0.5, h - 122 * scale);
-
-      const ded = elGreetingDed.textContent.trim();
-      if (ded) {
-        const subSize = Math.round(clampVal(20 * scale, 14, 30));
-        ctx.font = `400 ${subSize}px "Noto Serif SC", "Songti SC", "Georgia", serif`;
-        ctx.shadowColor = 'rgba(0, 0, 0, 0.9)';
-        ctx.shadowBlur = 12 * scale;
-        ctx.fillStyle = 'rgba(244, 248, 255, 0.92)';
-        ctx.fillText(ded, w * 0.5, h - 68 * scale);
-      }
-      ctx.restore();
-
-      const link = document.createElement('a');
-      link.download = `Astral-Noel-${cfg.year || '2026'}.png`;
-      link.href = out.toDataURL('image/png');
-      link.click();
-      showToast('✦ 高清圣诞贺卡已导出为 PNG');
-    });
-
-    function clampVal(v, lo, hi) { return v < lo ? lo : (v > hi ? hi : v); }
-
-    // ---- Keyboard Shortcuts ----
+    // ---- Keyboard Shortcuts (invisible conveniences; nothing toggles UI chrome) ----
     window.addEventListener('keydown', (e) => {
       if (e.ctrlKey || e.metaKey || e.altKey) return;
-      if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) {
-        if (e.key === 'Escape') {
-          modalCustomize.classList.remove('open');
-          modalCode.classList.remove('open');
-        }
-        return;
-      }
-
+      if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
       const key = e.key.toLowerCase();
       if (key === 'enter' && !engine.ignited) {
         e.preventDefault();
@@ -4680,23 +4341,17 @@ window.AstralEngine = (function () {
         e.preventDefault();
         handlePauseToggle();
       } else if (key === 'r') {
-        btnReplay.click();
-      } else if (key === 'h') {
-        toggleHud();
+        if (engine.ignited) {
+          engine.replay(true);
+          window.XmasAudio.setEnabled(false);
+        }
       } else if (key === 'v') {
         handleSoundToggle();
-      } else if (key === 't') {
-        btnTheme.click();
       } else if (key === 'f') {
-        btnFirework.click();
+        igniteIfNeeded();
+        engine.launchGrandSalvo();
       } else if (key === 'm') {
-        btnScatter.click();
-      } else if (key === 'c') {
-        modalCode.classList.toggle('open');
-      } else if (key === 'escape') {
-        modalCustomize.classList.remove('open');
-        modalCode.classList.remove('open');
-        if (document.body.classList.contains('hud-hidden')) toggleHud();
+        handleScatterToggle();
       }
     });
 
@@ -4709,9 +4364,6 @@ window.AstralEngine = (function () {
       requestAnimationFrame(frame);
     }
     requestAnimationFrame(frame);
-
-    // Expose safe debug hook for interactive verification
-    window.__astral = { engine, cfg, syncThemeUI };
   }
 
   if (document.readyState === 'loading') {

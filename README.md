@@ -1,28 +1,43 @@
-# ASTRAL NOËL · 极光星河圣诞树 🎄✨
+# Merry Christmas · 极光粒子圣诞树（礼物版）
 
-一棵纯代码实时渲染的极光粒子圣诞树：WebGL2 粒子星空 + HDR 泛光 + 程序化极光天幕 + 水晶质感枝体，3D 排版年份、手写花体祝福与 WebAudio 实时合成的水晶八音盒。单文件 `index.html`，零构建、零上传。
+一棵纯代码实时渲染的极光粒子圣诞树：WebGL2 粒子星空 + HDR 泛光 + 程序化极光天幕 + 水晶质感枝体。单文件 `index.html`，零构建、零上传、双击即用。
 
 **在线访问**：<https://r1ver2east.github.io/astral-noel/>
 
 ## 出处与许可
 
-本项目基于 [Hwescon/astral-noel](https://github.com/Hwescon/astral-noel) 部署，版权归原作者所有。依上游许可（个人自用与送礼自取随意，二次分发保留仓库出处），本仓库保留完整原文件并注明出处。
+页面基于 [Hwescon/astral-noel](https://github.com/Hwescon/astral-noel) 深度定制，原作者保留版权；依上游许可（个人自用与送礼自取随意，二次分发保留仓库出处）在此保留出处说明。礼物版去除了页面内的工具栏与状态栏，交互全部改为触屏式。
 
-- 部署文件 SHA-256：`76aeb9fb3654a76c2115fe3b42287963961eab1ce6416ba4ff29f67aef6fbd34`（与上游发布版一致，未改动）
+## 怎么玩
 
-## 定制祝福
+1. 打开页面 → 点「点击点亮圣诞树」，极光点亮、八音盒响起，开场编排约 18 秒（星光攀升 → 树冠炸开 → 祝福浮现 → 烟花齐射）。
+2. **点圣诞树主体**：星爆散开成星河漫游，树冠上方浮现金色粒子祝福「所愿皆成真」；再点一次聚合回树。
+3. **点夜空任意位置**：在该处放一朵烟花，并浮现粒子祝福「圣诞快乐」。
+4. 拖动旋转视角，滚轮/双指缩放。
 
-打开页面 → 底部「定制」面板，填 **送给谁 / 署名 / 年份 / 祝福语 / 主题**，立即生效并写入链接；「复制专属链接」即可分享给 TA。
+底部 ✉ 按钮为祝福信入口（预留扩展位）。
 
-也可直接拼 URL 参数：
+## 定制祝福（链接参数）
+
+发送给对方前，把参数拼进链接即可（中文请 URL 编码，或用 `encodeURI` 处理）：
 
 ```text
-https://r1ver2east.github.io/astral-noel/#to=名字&from=署名&year=2026&msg=Merry%20Christmas&theme=aurora
+https://r1ver2east.github.io/astral-noel/#to=小明&from=你的署名&msg=Merry Christmas&msg1=所愿皆成真&msg2=圣诞快乐&theme=aurora
 ```
 
-- `theme`：`aurora`（极光冰晶）| `rose`（玫瑰星河）| `gold`（皇家鎏金）| `violet`（极夜幻紫）
-- 加 `jump=climax` 可直达高潮画面
+| 参数 | 默认 | 说明 |
+| --- | --- | --- |
+| `to` | 最特别的你 | 送给谁 |
+| `from` | （不显示） | 你的署名，只有显式提供才显示 |
+| `msg` | Merry Christmas | 中央花体主祝福 |
+| `msg1` | 所愿皆成真 | 点树时粒子文字（≤6 字）|
+| `msg2` | 圣诞快乐 | 点夜空时粒子文字（≤6 字）|
+| `year` | 2026 | 天空粒子年份/短字（≤6 字）|
+| `theme` | aurora | aurora / rose / gold / violet |
+| `jump` | — | `jump=climax` 跳过开场直达高潮 |
 
-## 快捷键
+注意：只改 `#` 后参数再分享时，对方打开即为新参数（链接是完整状态）。
 
-`Enter` 点亮 · `Space` 暂停 · `R` 重播 · `T` 切主题 · `F` 烟花 · `M` 星爆散开/聚合 · `H` 隐藏 UI · `V` 声音 · `C` 技术面板
+## 隐藏快捷键
+
+`Enter` 点亮 · `Space` 暂停 · `R` 重播 · `F` 烟花齐射 · `M` 星爆/聚合 · `V` 声音开关
