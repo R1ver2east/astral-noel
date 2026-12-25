@@ -742,17 +742,39 @@ body.hud-hidden .restore-hud-hint:hover {
     display: flex; flex-direction: column;
     padding: 30px 30px 16px;
     border-radius: 18px;
-    border: 1px solid rgba(246, 226, 180, 0.34);
-    background: linear-gradient(160deg, rgba(16, 28, 54, 0.88), rgba(6, 12, 26, 0.92));
+    border: 1px solid rgba(248, 228, 178, 0.42);
+    background:
+      radial-gradient(130% 85% at 50% -6%, rgba(96, 140, 220, 0.17), transparent 58%),
+      radial-gradient(120% 80% at 50% 106%, rgba(214, 162, 84, 0.14), transparent 62%),
+      linear-gradient(168deg, rgba(21, 33, 62, 0.95) 0%, rgba(13, 22, 44, 0.96) 46%, rgba(8, 14, 30, 0.97) 100%);
     box-shadow:
       0 0 0 1px rgba(120, 180, 255, 0.10),
-      0 0 42px rgba(80, 160, 255, 0.16),
-      0 0 90px rgba(246, 210, 130, 0.10),
-      inset 0 0 60px rgba(8, 16, 36, 0.55);
+      0 0 42px rgba(80, 160, 255, 0.18),
+      0 0 96px rgba(246, 210, 130, 0.13),
+      inset 0 1px 0 rgba(255, 240, 210, 0.15),
+      inset 0 -18px 42px rgba(3, 8, 20, 0.55),
+      inset 0 0 70px rgba(8, 16, 36, 0.42);
     backdrop-filter: blur(16px) saturate(140%);
     -webkit-backdrop-filter: blur(16px) saturate(140%);
     transform: translateY(22px) scale(0.97);
     transition: transform 1.2s cubic-bezier(0.2, 0.8, 0.2, 1.0);
+  }
+  .letter-card::before {
+    content: '';
+    position: absolute; inset: 9px;
+    border: 1px solid rgba(246, 226, 180, 0.18);
+    border-radius: 12px;
+    pointer-events: none;
+  }
+  .letter-card::after {
+    content: '';
+    position: absolute; inset: 0;
+    border-radius: 18px;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='p'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='160' height='160' filter='url(%23p)'/></svg>");
+    background-size: 160px 160px;
+    opacity: 0.05;
+    mix-blend-mode: overlay;
+    pointer-events: none;
   }
   .letter-backdrop.open .letter-card { transform: translateY(0) scale(1.0); }
 
@@ -818,6 +840,7 @@ body.hud-hidden .restore-hud-hint:hover {
   .pl-emoji { font-size: 20px; margin: 0 3px; }
   .pl-mock .pl-emoji { font-size: 26px; margin-left: 6px; }
   .pl-kao { color: #9fd0ff; font-size: 15px; opacity: 0.92; margin-left: 8px; font-family: "Segoe UI", "Noto Sans", sans-serif; }
+  .pl-kao-mock { font-size: 20px; color: #ffd9a8; margin-left: 10px; }
   .pl-big {
     font-size: 34px; font-weight: 600; letter-spacing: 0.22em; text-indent: 0.22em;
     margin: 8px 0 4px;
@@ -844,6 +867,19 @@ body.hud-hidden .restore-hud-hint:hover {
     text-align: center; padding-top: 8px;
     color: rgba(246, 224, 160, 0.55); font-size: 14px;
     text-shadow: 0 0 10px rgba(255, 218, 130, 0.5);
+  }
+  .letter-seal {
+    position: absolute; right: 20px; bottom: 34px;
+    width: 46px; height: 46px; border-radius: 50%;
+    display: grid; place-items: center;
+    font-family: "Noto Serif SC", "Songti SC", serif;
+    font-weight: 600; font-size: 21px;
+    color: rgba(255, 236, 190, 0.92);
+    background: radial-gradient(circle at 32% 30%, rgba(255, 220, 150, 0.30), rgba(150, 90, 30, 0.16) 70%);
+    border: 1px solid rgba(255, 214, 130, 0.55);
+    box-shadow: 0 0 14px rgba(255, 200, 110, 0.35), inset 0 0 10px rgba(255, 220, 150, 0.25);
+    transform: rotate(-8deg);
+    pointer-events: none;
   }
 
   @media (max-width: 560px) {
@@ -897,6 +933,7 @@ body.hud-hidden .restore-hud-hint:hover {
       <div class="letter-rule"></div>
       <div id="letter-body" class="letter-body"></div>
       <div class="letter-foot">❦</div>
+      <div class="letter-seal">楽</div>
     </div>
   </div>
 
@@ -2894,8 +2931,9 @@ window.XmasEngine = (function () {
     }
 
     // ---- Spawn a transient blessing star-text that forms, holds, then disperses ----
-    spawnDynText(text, cx, cy, cz) {
-      const pts = this._sampleTextPoints(text, 4.1);
+    spawnDynText(text, cx, cy, cz, opts) {
+      const o = opts || {};
+      const pts = this._sampleTextPoints(text, o.width || 4.1);
       if (!pts.length) return;
       if (this.dynTexts.length >= 2) this.dynTexts.shift();
       const particles = pts.map((p) => ({
@@ -2908,7 +2946,13 @@ window.XmasEngine = (function () {
         phase: p.phase,
         twinkle: p.twinkle
       }));
-      this.dynTexts.push({ age: 0, particles: particles });
+      this.dynTexts.push({
+        age: 0,
+        particles: particles,
+        life: o.life || 5.4,
+        hold: (o.hold != null) ? o.hold : 4.2,
+        form: o.form || 0.8
+      });
     }
 
     // ---- One wave of rising converging starlight for the blessing-note ritual ----
@@ -3173,7 +3217,7 @@ window.XmasEngine = (function () {
     ignite() {
       if (this.ignited) return false;
       this.ignited = true;
-      this.seqTime = 0.01;
+      this.seqTime = -3.0;
       this.paused = false;
       this.scatterMode = false;
       this.crownTriggered = false;
@@ -3186,27 +3230,42 @@ window.XmasEngine = (function () {
       this.ignitionWaves.push({ age: 0, life: 2.4, maxR: 13.5, y: 0.16, warm: false });
       this.ignitionWaves.push({ age: -0.22, life: 2.2, maxR: 9.8, y: 0.24, warm: true });
 
-      // Launch vertical starlight fountain from the awakened heart seed right up to the crown!
+      // 3-2-1 cosmic countdown, then the tree is born from a grand starburst!
       const th = this.curTheme;
-      for (let i = 0; i < 160; i++) {
-        const a = (i / 160) * Math.PI * 2 * 3.0;
-        const upSp = 1.6 + Math.random() * 5.2;
-        const radSp = 0.6 + Math.random() * 2.8;
-        const c = i % 3 === 0 ? th.ribbonB : th.ribbonA;
-        this.shockwaveSparks.push({
-          x: Math.cos(a) * 0.25,
-          y: 3.15 + (Math.random() - 0.5) * 0.6,
-          z: Math.sin(a) * 0.25,
-          vx: Math.cos(a) * radSp,
-          vy: upSp * (Math.random() < 0.72 ? 1.0 : -0.45),
-          vz: Math.sin(a) * radSp,
-          r: c[0] * 1.35, g: c[1] * 1.35, b: c[2] * 1.35,
-          age: 0, life: 1.5 + Math.random() * 0.8,
-          size: 0.09 + Math.random() * 0.09,
-          type: i % 4 === 0 ? 2.0 : (i % 7 === 0 ? 1.0 : 0.0),
-          phase: Math.random() * 6.28
-        });
-      }
+      const cdDigit = (d) => {
+        this.spawnDynText(d, 0, 6.2, -1.0, { life: 1.05, hold: 0.62, form: 0.34, width: 2.2 });
+        this.ignitionWaves.push({ age: 0, life: 1.15, maxR: 6.0, y: 0.16, warm: false });
+        this.onTreeTouch();
+      };
+      this._cdTimers = [
+        setTimeout(() => cdDigit('3'), 60),
+        setTimeout(() => cdDigit('2'), 1000),
+        setTimeout(() => cdDigit('1'), 1940),
+        setTimeout(() => {
+          this._spawnCrownShockwave();
+          this.launchFirework(0, 7.4, -3.5, 'chrysanthemum');
+          this.ignitionWaves.push({ age: 0, life: 2.2, maxR: 13.5, y: 0.16, warm: true });
+          for (let i = 0; i < 220; i++) {
+            const a = (i / 220) * Math.PI * 2 * 3.0;
+            const upSp = 1.6 + Math.random() * 5.2;
+            const radSp = 0.6 + Math.random() * 2.8;
+            const c = i % 3 === 0 ? th.ribbonB : th.ribbonA;
+            this.shockwaveSparks.push({
+              x: Math.cos(a) * 0.25,
+              y: 3.15 + (Math.random() - 0.5) * 0.6,
+              z: Math.sin(a) * 0.25,
+              vx: Math.cos(a) * radSp,
+              vy: upSp * (Math.random() < 0.72 ? 1.0 : -0.45),
+              vz: Math.sin(a) * radSp,
+              r: c[0] * 1.35, g: c[1] * 1.35, b: c[2] * 1.35,
+              age: 0, life: 1.5 + Math.random() * 0.8,
+              size: 0.09 + Math.random() * 0.09,
+              type: i % 4 === 0 ? 2.0 : (i % 7 === 0 ? 1.0 : 0.0),
+              phase: Math.random() * 6.28
+            });
+          }
+        }, 2850)
+      ];
 
       this.onIgniteState(true);
       return true;
@@ -3250,6 +3309,8 @@ window.XmasEngine = (function () {
       this.shockwaveSparks.length = 0;
       this.ignitionWaves.length = 0;
       this.dynTexts.length = 0;
+      (this._cdTimers || []).forEach((t) => clearTimeout(t));
+      this._cdTimers = [];
       this.treeRippleAge = 99;
       this.nextAutoFirework = 18.5;
       this.camTargetYaw = 0;
@@ -3297,6 +3358,8 @@ window.XmasEngine = (function () {
     }
 
     jumpToClimax() {
+      (this._cdTimers || []).forEach((t) => clearTimeout(t));
+      this._cdTimers = [];
       this.ignited = true;
       this.seqTime = 18.0;
       this.crownTriggered = true;
@@ -3476,7 +3539,7 @@ window.XmasEngine = (function () {
         this.treeRippleAge += dt;
         for (let i = this.dynTexts.length - 1; i >= 0; i--) {
           this.dynTexts[i].age += dt;
-          if (this.dynTexts[i].age > 5.4) this.dynTexts.splice(i, 1);
+          if (this.dynTexts[i].age > (this.dynTexts[i].life || 5.4)) this.dynTexts.splice(i, 1);
         }
         if (this.ignited) {
           this.seqTime += dt;
@@ -4068,9 +4131,9 @@ window.XmasEngine = (function () {
       for (let d = 0; d < this.dynTexts.length; d++) {
         const dtx = this.dynTexts[d];
         const age = dtx.age;
-        const formT = Math.min(age / 0.8, 1.0);
+        const formT = Math.min(age / dtx.form, 1.0);
         const easeIn = 1.0 - Math.pow(1.0 - formT, 3.0);
-        const outT = Math.max(0.0, age - 4.2) / 1.2;
+        const outT = Math.max(0.0, age - dtx.hold) / Math.max(0.2, dtx.life - dtx.hold);
         const fadeOut = 1.0 - smoothstep(0.0, 1.0, outT);
         const yc = th.yearColor;
         for (let i = 0; i < dtx.particles.length; i++) {
@@ -4471,24 +4534,23 @@ window.XmasEngine = (function () {
     const btnLetterClose = document.getElementById('letter-close');
 
     const LETTER_LINES = [
-      { html: '楽楽楽还想要祝福<span class="pl-emoji">😂</span>', cls: 'pl-line pl-mock', delay: 1600 },
-      { html: '好吧，还是有祝福的', cls: 'pl-line pl-plain', delay: 1300 },
-      { html: '也没啥，就是祝你之后天天开心<span class="pl-emoji">☀️</span>', cls: 'pl-line pl-plain', delay: 1700 },
-      { html: '天天露出你那颇有姿色的笑脸<span class="pl-kao">(￣▽￣)</span>', cls: 'pl-line pl-plain', delay: 1700 },
-      { html: '为父对你没啥别的期望，就是祝你', cls: 'pl-line pl-plain', delay: 1500 },
-      { html: '♡ 平安喜乐 ♡', cls: 'pl-line pl-big', delay: 2500 },
-      { html: '恰好青春，耍起<span class="pl-kao">(๑•̀ㅂ•́)و✧</span>', cls: 'pl-line pl-plain', delay: 1500 },
-      { html: '没了', cls: 'pl-line pl-tease', delay: 850 },
-      { html: '没了', cls: 'pl-line pl-tease', delay: 850 },
-      { html: '真没了', cls: 'pl-line pl-tease', delay: 950 },
-      { html: '真的没了', cls: 'pl-line pl-tease', delay: 1150 },
-      { html: '那好吧，还有几个字', cls: 'pl-line pl-plain', delay: 1400 },
-      { html: '<span class="pl-heart">♡</span>你是我的 on1y<span class="pl-heart">♡</span>', cls: 'pl-line pl-final', delay: 3000 },
-      { html: '—— ' + escapeHtml((cfg.from || '').trim() || '你最尊贵的父亲'), cls: 'pl-line pl-sign', delay: 1600 }
+      { html: '楽楽楽还想要祝福<span class="pl-kao pl-kao-mock">(¬‿¬)</span>', cls: 'pl-line pl-mock' },
+      { html: '好吧，还是有祝福的', cls: 'pl-line pl-plain' },
+      { html: '也没啥，就是祝你之后天天开心<span class="pl-kao">(◕‿◕)</span>', cls: 'pl-line pl-plain' },
+      { html: '天天露出你那颇有姿色的笑脸<span class="pl-kao">(￣▽￣)</span>', cls: 'pl-line pl-plain' },
+      { html: '为父对你没啥别的期望，就是祝你', cls: 'pl-line pl-plain' },
+      { html: '♡ 平安喜乐 ♡', cls: 'pl-line pl-big' },
+      { html: '恰好青春，耍起<span class="pl-kao">(๑•̀ㅂ•́)و✧</span>', cls: 'pl-line pl-plain' },
+      { html: '没了', cls: 'pl-line pl-tease' },
+      { html: '没了', cls: 'pl-line pl-tease' },
+      { html: '真没了', cls: 'pl-line pl-tease' },
+      { html: '真的没了<span class="pl-kao">¯\\_(ツ)_/¯</span>', cls: 'pl-line pl-tease' },
+      { html: '那好吧，还有几个字', cls: 'pl-line pl-plain' },
+      { html: '<span class="pl-heart">♡</span>你是我的 on1y<span class="pl-heart">♡</span>', cls: 'pl-line pl-final' },
+      { html: '—— ' + escapeHtml((cfg.from || '').trim() || '你最尊贵的父亲'), cls: 'pl-line pl-sign' }
     ];
 
-    let letterSeqTimer = null;
-    let letterSeqStep = null;
+    let letterLinesShown = 0;
     let letterOpen = false;
 
     function addLetterLine(item) {
@@ -4500,22 +4562,10 @@ window.XmasEngine = (function () {
       elLetterBody.scrollTop = elLetterBody.scrollHeight;
     }
 
-    function runLetterSequence() {
-      let idx = 0;
-      letterSeqStep = () => {
-        if (idx >= LETTER_LINES.length || !letterOpen) {
-          letterSeqStep = null;
-          return;
-        }
-        addLetterLine(LETTER_LINES[idx]);
-        idx += 1;
-        if (idx < LETTER_LINES.length) {
-          letterSeqTimer = setTimeout(letterSeqStep, LETTER_LINES[idx - 1].delay);
-        } else {
-          letterSeqStep = null;
-        }
-      };
-      letterSeqStep();
+    function revealNextLine() {
+      if (!letterOpen || letterLinesShown >= LETTER_LINES.length) return;
+      addLetterLine(LETTER_LINES[letterLinesShown]);
+      letterLinesShown += 1;
     }
 
     function openLetter() {
@@ -4532,16 +4582,15 @@ window.XmasEngine = (function () {
       setTimeout(() => {
         if (!letterOpen) return;
         elLetterBody.innerHTML = '';
+        letterLinesShown = 0;
         elLetter.classList.add('open');
-        runLetterSequence();
+        revealNextLine();
       }, 1500);
     }
 
     function closeLetter() {
       if (!letterOpen) return;
       letterOpen = false;
-      if (letterSeqTimer) { clearTimeout(letterSeqTimer); letterSeqTimer = null; }
-      letterSeqStep = null;
       elLetter.classList.remove('open');
     }
 
@@ -4549,11 +4598,7 @@ window.XmasEngine = (function () {
     if (btnLetterClose) btnLetterClose.addEventListener('click', (e) => { e.stopPropagation(); closeLetter(); });
     if (elLetter) elLetter.addEventListener('click', (e) => {
       if (e.target === elLetter) { closeLetter(); return; }
-      if (letterOpen && letterSeqStep && letterSeqTimer) {
-        clearTimeout(letterSeqTimer);
-        letterSeqTimer = null;
-        letterSeqStep();
-      }
+      revealNextLine();
     });
 
     function igniteIfNeeded() {
