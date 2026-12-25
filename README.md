@@ -32,7 +32,7 @@ https://r1ver2east.github.io/astral-noel/#to=小明&from=你的署名&msg=Merry 
 | `msg1` | 所愿皆成真 | 点树时粒子文字（≤6 字）|
 | `msg2` | 圣诞快乐 | 点夜空时粒子文字（≤6 字）|
 | `year` | 2026 | 天空粒子年份/短字（≤6 字）|
-| `theme` | aurora | aurora / rose / gold / violet |
+| `theme` | rose | aurora / rose / gold / violet（默认玫瑰星河）|
 | `jump` | — | `jump=climax` 跳过开场直达高潮 |
 
 注意：只改 `#` 后参数再分享时，对方打开即为新参数（链接是完整状态）。
